@@ -1,0 +1,21 @@
+/* Without JavaScript there is no flight: the page becomes a plain ink document.
+   Every copy block is in flow, the dialogs' content is shown inline, the forms still GET. */
+html, body { overflow: auto; }
+[data-sc-world] { position: relative !important; height: 56vh; }
+[data-sc-world] > [data-sc-segment] { display: none; }
+[data-sc-world] > [data-sc-segment]:first-child { display: block; position: absolute; inset: 0; opacity: 1 !important; }
+[data-sc-world] > [data-sc-segment]:first-child img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-sc-world-copy] { position: static !important; pointer-events: auto; }
+[data-sc-copy] { opacity: 1 !important; pointer-events: auto !important; }
+.w, .w--wide, .w--hero, .w--low, .w--card { position: static; width: auto; max-width: 760px; margin: 0 auto; padding: 40px 20px; display: block; }
+.plate, .bloom, .portal, .map, .caption, .next, .sc-grain, [data-sc-spacer] { display: none !important; }
+.chrome { position: static; background: #0B1220; }
+.chrome::before, .chrome::after { display: none; }
+.chrome__nav { flex-wrap: wrap; }
+.strip { display: none; }
+dialog.dlg, dialog.dlg:not([open]) { display: block; position: static; width: auto; max-width: 760px; height: auto; max-height: none; margin: 24px auto; box-shadow: none; }
+dialog.dlg--map, .dlg__x { display: none !important; }
+.search__more { display: none; }
+.search--hero .f--date, .search--hero .f--n { display: block; }
+
+.sheet { background: #FBF9F2; }

@@ -1,0 +1,442 @@
+<!doctype html>
+<!-- SOURCE TEMPLATE. Edit this file, then run: node tools/aero-snapshot.mjs [--offline]
+     index.html is generated from it with the live numbers stamped in. -->
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aero Stays | serviced apartments &amp; apart hotels in London</title>
+<meta name="description" content="Beautifully designed serviced apartments across prime London, booked direct at the guaranteed best rate. Nightly, weekly and monthly stays with 24/7 customer support.">
+<!-- Preview build: remove this line when the page replaces the live home. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://aerostays.co.uk">
+<meta property="og:title" content="Aero Stays | serviced apartments &amp; apart hotels in London">
+<meta property="og:description" content="Beautifully designed serviced apartments across prime London, booked direct at the guaranteed best rate. Nightly, weekly and monthly stays with 24/7 customer support.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aerostays.co.uk/opengraph-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/p1.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="assets/p1-p.webp" media="(max-width: 860px)">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+<noscript><link rel="stylesheet" href="nojs.css"></noscript>
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","@id":"https://aerostays.co.uk#org","name":"Aero Stays","legalName":"Aero Stays Ltd","foundingDate":"2022","url":"https://aerostays.co.uk","telephone":"+442039512872","contactPoint":[{"@type":"ContactPoint","telephone":"+442039512872","contactType":"reservations","areaServed":"GB","availableLanguage":["en"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"18:00"}},{"@type":"ContactPoint","telephone":"+447441474162","contactType":"customer support","areaServed":"GB","availableLanguage":["en"]}],"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.instagram.com/aerostaysuk"],"priceRange":"££","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":629}}</script>
+</head>
+<body>
+<a class="skip" href="#w-hero">Skip to the availability search</a>
+
+<!-- ============================ CHROME (fixed, always on screen) ============================ -->
+<header class="chrome">
+  <a class="chrome__logo" href="https://aerostays.co.uk/" aria-label="Aero Stays home">
+    <img class="logo logo--light" src="assets/logo-horizontal-dark.svg" alt="Aero Stays" width="154" height="43">
+    <img class="logo logo--dark" src="assets/logo-horizontal-light.svg" alt="" width="154" height="43" aria-hidden="true">
+  </a>
+  <nav class="chrome__nav" aria-label="Primary">
+    <a href="https://aerostays.co.uk/properties">Our Stays</a>
+    <a href="https://aerostays.co.uk/locations">Local Guides</a>
+    <a href="https://aerostays.co.uk/owners">Owners</a>
+    <a class="chrome__tel" href="tel:+442039512872" data-open="contact">+44 20 3951 2872 <small>9 am to 6 pm</small></a>
+    <a class="btn btn--gold" href="https://aerostays.co.uk/properties" data-open="search">Check availability</a>
+  </nav>
+</header>
+
+<nav class="map" aria-label="Map of the journey">
+  <ol class="map__panes">
+    <li><a class="pane" href="#w-hero" aria-current="true"><picture><source media="(max-width: 900px)" srcset="assets/g1-p.webp"><img src="assets/g1.webp" alt="" loading="lazy"></picture><span>The square <i>Home</i></span></a></li>
+    <li><a class="pane" href="#w-flats"><picture><source media="(max-width: 900px)" srcset="assets/g2-p.webp"><img src="assets/g2.webp" alt="" loading="lazy"></picture><span>The street <i>Apartments</i></span></a></li>
+    <li><a class="pane" href="#w-why"><picture><source media="(max-width: 900px)" srcset="assets/g3-p.webp"><img src="assets/g3.webp" alt="" loading="lazy"></picture><span>The terrace <i>Why direct</i></span></a></li>
+    <li><a class="pane" href="#w-yours"><picture><source media="(max-width: 900px)" srcset="assets/g4-p.webp"><img src="assets/g4.webp" alt="" loading="lazy"></picture><span>The window <i>Yours</i></span></a></li>
+    <li><a class="pane" href="#w-hosts"><picture><source media="(max-width: 900px)" srcset="assets/g5-p.webp"><img src="assets/g5.webp" alt="" loading="lazy"></picture><span>Inside <i>Your hosts</i></span></a></li>
+    <li><a class="pane" href="#w-finale"><picture><source media="(max-width: 900px)" srcset="assets/g6-p.webp"><img src="assets/g6.webp" alt="" loading="lazy"></picture><span>The table <i>Book</i></span></a></li>
+  </ol>
+  <p class="map__here" aria-live="polite"><span id="here">The square</span></p>
+  <p class="map__more"><a href="https://aerostays.co.uk/faq" data-open="housebook">The house book</a></p>
+</nav>
+
+<div class="strip">
+  <a class="strip__map" href="#w-flats" data-open="map" aria-label="Open the map and menu">
+    <svg viewBox="0 0 20 28" width="20" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M1 1h18v26H1zM10 1v26M1 9.7h18M1 18.3h18"/></svg>
+    <span id="here-m">The square</span>
+  </a>
+  <a class="strip__call" href="tel:+447441474162" aria-label="Call guest support, answered 24/7">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+  </a>
+  <a class="btn btn--gold strip__cta" href="https://aerostays.co.uk/properties" data-open="search">Check availability</a>
+</div>
+
+<p class="caption">Film: an illustration of arriving. Every apartment shown with a price is real.</p>
+
+<!-- ============================ THE FLIGHT ============================ -->
+<main data-sc-mode="worldflight" data-sc-seam="0.159" data-sc-lerp="0.12" style="--track: 10.15">
+
+  <div data-sc-world aria-hidden="true">
+    <div data-sc-segment data-sc-w="1.35" data-sc-linger="0.2" data-sc-waypoint="The square"><picture><source media="(max-width: 860px)" srcset="assets/p1-p.webp"><img class="sc-world__poster" src="assets/p1.webp" alt="" decoding="async" fetchpriority="high"></picture><video data-sc-src="assets/leg1.mp4" data-sc-src-mobile="assets/leg1-p.mp4"></video></div>
+    <div data-sc-segment data-sc-w="1.5" data-sc-linger="0.2" data-sc-waypoint="The terrace"><picture><source media="(max-width: 860px)" srcset="assets/p2-p.webp"><img class="sc-world__poster" src="assets/p2.webp" alt="" decoding="async" loading="lazy"></picture><video data-sc-src="assets/leg2.mp4" data-sc-src-mobile="assets/leg2-p.mp4"></video></div>
+    <div data-sc-segment data-sc-w="2.7" data-sc-linger="0.3" data-sc-waypoint="The window"><picture><source media="(max-width: 860px)" srcset="assets/p3-p.webp"><img class="sc-world__poster" src="assets/p3.webp" alt="" decoding="async" loading="lazy"></picture><video data-sc-src="assets/leg3.mp4" data-sc-src-mobile="assets/leg3-p.mp4"></video></div>
+    <div data-sc-segment data-sc-w="2.3" data-sc-linger="0.2" data-sc-waypoint="Inside"><picture><source media="(max-width: 860px)" srcset="assets/p4-p.webp"><img class="sc-world__poster" src="assets/p4.webp" alt="" decoding="async" loading="lazy"></picture><video data-sc-src="assets/leg4.mp4" data-sc-src-mobile="assets/leg4-p.mp4"></video></div>
+    <div data-sc-segment data-sc-w="2.3" data-sc-linger="0" data-sc-waypoint="The table"><picture><source media="(max-width: 860px)" srcset="assets/p5-p.webp"><img class="sc-world__poster" src="assets/p5.webp" alt="" decoding="async" loading="lazy"></picture><video data-sc-src="assets/leg5.mp4" data-sc-src-mobile="assets/leg5-p.mp4"></video></div>
+  </div>
+
+  <div data-sc-world-copy>
+    <!-- Scrim plates are siblings of the copy, shaped to where the copy sits. Opacity follows their blocks (site.js). -->
+    <div class="plate plate--left" data-plate-for="w-hero w-flats w-why w-where"></div>
+    <div class="plate plate--low" data-plate-for="w-yours"></div>
+    <div class="plate plate--paper" data-paper-for="w-hosts"></div>
+    <div class="plate plate--paper" data-paper-for="w-how"></div>
+    <div class="plate plate--paper" data-paper-for="w-rates"></div>
+    <div class="plate plate--paper" data-paper-for="w-reviews"></div>
+    <div class="plate plate--paper" data-paper-for="w-finale"></div>
+
+    <!-- 1 The square -->
+    <section class="w w--lead w--hero" id="w-hero" data-sc-copy data-sc-window="hero" aria-labelledby="h-hero">
+      <div class="w__in">
+        <h1 id="h-hero">Your London <em>home</em>, sorted.</h1>
+        <p class="lede">For a night, a month, or a year: <span class="num" data-k="count">42</span> serviced apartments across prime London, founder-run and inspected every month.</p>
+        <form class="search search--hero" action="https://aerostays.co.uk/properties" method="get" data-search>
+          <fieldset class="search__modes"><legend class="vh">Stay length</legend>
+            <label><input type="radio" name="mode" value="nightly" checked><span>Nightly</span></label>
+            <label><input type="radio" name="mode" value="weekly"><span>Weekly</span></label>
+            <label><input type="radio" name="mode" value="monthly"><span>Monthly</span></label>
+          </fieldset>
+          <div class="search__row">
+            <label class="f f--area"><span>Location</span><select name="area" data-block="areaOptions"><option value="">All of London</option><option value="chelsea">Chelsea</option><option value="south-kensington">South Kensington</option><option value="kensington">Kensington</option><option value="notting-hill">Notting Hill</option><option value="paddington">Paddington</option><option value="st-johns-wood">St John's Wood</option><option value="maida-vale">Maida Vale</option><option value="marylebone">Marylebone</option><option value="primrose-hill">Primrose Hill</option><option value="south-hampstead">South Hampstead</option><option value="clapham">Clapham</option><option value="balham">Balham</option><option value="queens-park-kensal-rise">Queen's Park &amp; Kensal Rise</option><option value="hendon">Hendon</option><option value="shoreditch">Shoreditch</option></select></label>
+            <label class="f f--date"><span>Check-in</span><input type="date" name="in"></label>
+            <label class="f f--date"><span>Check-out</span><input type="date" name="out"></label>
+            <label class="f f--n"><span>Adults</span><select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+            <label class="f f--n"><span>Children</span><select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <button class="btn btn--gold search__go" type="submit">Check availability <small>from <span class="num" data-k="from">£68</span> / night</small></button>
+          </div>
+          <a class="search__more" href="https://aerostays.co.uk/properties" data-open="search">Add dates and guests</a>
+        </form>
+        <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span> Rated <span class="num" data-k="avg">4.5</span> by <span class="num" data-k="rcount">629</span> guests. Free cancellation up to 14 days before check-in.</p>
+      </div>
+    </section>
+
+    <!-- 2 The street -->
+    <section class="w w--lead w--wide" id="w-flats" data-sc-copy data-sc-window="0.1 0.2 0.2 0.2" aria-labelledby="h-flats">
+      <div class="w__in">
+        <h2 id="h-flats">Pick a <em>window</em>.</h2>
+        <p>Serviced apartments and apart hotel suites, every one set up by the founders and inspected by Beau every month.</p>
+        <div class="flats" data-block="cards">
+    <article class="flat flat--lead">
+      <a class="flat__img" href="https://aerostays.co.uk/property/clapham-common-views-home-cinema-2-min-to-tube" tabindex="-1" aria-hidden="true"><img src="https://assets.guesty.com/f/A1SU01M7VQJ0MQNQBQRSHZ6P34CNSD/v1" alt="" loading="lazy" decoding="async"></a>
+      <div class="flat__body">
+        <h3><a href="https://aerostays.co.uk/property/clapham-common-views-home-cinema-2-min-to-tube">Clapham Common views, home cinema, 2 min to Tube</a></h3>
+        <p class="flat__meta">Clapham · 2 bedrooms · 2 baths · sleeps 4</p>
+        <p class="flat__price">from <b class="num">£136</b>/night <span class="flat__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="num">5.0</span> (2)</span></p>
+        <p class="flat__fine">+ <span class="num">£115</span> cleaning fee per stay · Monthly: <span class="num">£4,080</span></p>
+      </div>
+    </article>
+    <article class="flat">
+      <a class="flat__img" href="https://aerostays.co.uk/property/primrose-hill-1br-flat-private-patio" tabindex="-1" aria-hidden="true"><img src="https://assets.guesty.com/image/upload/v1786583819/production/695f96ffe9ffb84d6e80b1cc/ti9ptlz8i4tjwxo6tvq7.jpg" alt="" loading="lazy" decoding="async"></a>
+      <div class="flat__body">
+        <h3><a href="https://aerostays.co.uk/property/primrose-hill-1br-flat-private-patio">Primrose Hill 1BR Flat with Private Patio</a></h3>
+        <p class="flat__meta">Primrose Hill · 1 bedroom · 1 bath · sleeps 2</p>
+        <p class="flat__price">from <b class="num">£88</b>/night <span class="flat__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="num">5.0</span> (3)</span></p>
+        <p class="flat__fine">+ <span class="num">£90</span> cleaning fee per stay · Monthly: <span class="num">£2,376</span></p>
+      </div>
+    </article>
+    <article class="flat">
+      <a class="flat__img" href="https://aerostays.co.uk/property/luxury-5-bedroom-4-bathroom-garden-cinema-gym" tabindex="-1" aria-hidden="true"><img src="https://zksxkwuhejlhdajnizpu.supabase.co/storage/v1/object/public/listing-covers/covers/luxury-5-bedroom-4-bathroom-garden-cinema-gym-fac9f62d.jpg" alt="" loading="lazy" decoding="async"></a>
+      <div class="flat__body">
+        <h3><a href="https://aerostays.co.uk/property/luxury-5-bedroom-4-bathroom-garden-cinema-gym">HENDON HARMONY</a></h3>
+        <p class="flat__meta">Hendon · 5 bedrooms · 4 baths · sleeps 10</p>
+        <p class="flat__price">from <b class="num">£306</b>/night <span class="flat__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="num">4.9</span> (8)</span></p>
+        <p class="flat__fine">+ <span class="num">£417</span> cleaning fee per stay · Monthly: <span class="num">£8,262</span></p>
+      </div>
+    </article></div>
+        <p class="fine">The flat in the film is an illustration. These three are real, and so are the prices, as of <span data-k="asof">8 December 2026</span>.</p>
+        <p class="w__links"><a class="link" href="https://aerostays.co.uk/properties">View all <span class="num" data-k="count">42</span> apartments</a> <button class="next" type="button" data-next="w-why">Next: why book direct</button></p>
+      </div>
+    </section>
+
+    <!-- 3 The terrace: why direct -->
+    <section class="w w--lead" id="w-why" data-sc-copy data-sc-window="0.205 0.285 0.2 0.2" aria-labelledby="h-why">
+      <div class="w__in">
+        <p class="eyebrow">Why book direct</p>
+        <h2 id="h-why">Booking direct <em>pays</em>.</h2>
+        <ul class="reasons">
+          <li><b>Best-rate guarantee.</b> Find it cheaper elsewhere and we'll match it, then take 5% off.</li>
+          <li><b>Flexible cancellation.</b> Free until 14 days before check-in. One simple rule for every stay.</li>
+          <li><b>24/7 customer support.</b> Phones answered 24/7, and real humans on WhatsApp from 9 am to 6 pm every day.</li>
+          <li><b>Managed and inspected.</b> Set up by the founders, inspected by Beau every month.</li>
+          <li><b>A night to a year.</b> Nightly, weekly and monthly rates in one booking flow.</li>
+        </ul>
+        <div class="w__quote" data-block="quote2">
+    <blockquote class="quote"><p>Great flat in a superb location, will be coming back to this one when next in London!</p>
+      <footer>Verified stay · Airbnb · CLAPHAM COMMON DELIGHT · Clapham · 21 Aug · <span class="num">5.0</span>/5</footer></blockquote></div>
+        <p class="w__links"><button class="next" type="button" data-next="w-where">Next: where we are</button></p>
+      </div>
+    </section>
+
+    <!-- 3 The terrace: locations -->
+    <section class="w w--lead" id="w-where" data-sc-copy data-sc-window="0.285 0.378 0.2 0.2" aria-labelledby="h-where">
+      <div class="w__in">
+        <h2 id="h-where">London, <em>covered</em>.</h2>
+        <p><span class="num" data-k="areaCount">15</span> neighbourhoods. Choose one and the search remembers it.</p>
+        <ul class="chips" data-block="chips">
+    <li><button type="button" class="chip" data-area="chelsea" data-name="Chelsea" data-zone="Zone 1" data-count="6" data-night="£116" aria-pressed="false">Chelsea <span class="num">6</span></button></li>
+    <li><button type="button" class="chip" data-area="south-kensington" data-name="South Kensington" data-zone="Zone 1" data-count="1" data-night="£155" aria-pressed="false">South Kensington <span class="num">1</span></button></li>
+    <li><button type="button" class="chip" data-area="kensington" data-name="Kensington" data-zone="Zone 1–2" data-count="1" data-night="£137" aria-pressed="false">Kensington <span class="num">1</span></button></li>
+    <li><button type="button" class="chip" data-area="notting-hill" data-name="Notting Hill" data-zone="Zone 1–2" data-count="5" data-night="£78" aria-pressed="false">Notting Hill <span class="num">5</span></button></li>
+    <li><button type="button" class="chip" data-area="paddington" data-name="Paddington" data-zone="Zone 1" data-count="2" data-night="£86" aria-pressed="false">Paddington <span class="num">2</span></button></li>
+    <li><button type="button" class="chip" data-area="st-johns-wood" data-name="St John's Wood" data-zone="Zone 2" data-count="4" data-night="£79" aria-pressed="false">St John's Wood <span class="num">4</span></button></li>
+    <li><button type="button" class="chip" data-area="maida-vale" data-name="Maida Vale" data-zone="Zone 2" data-count="1" data-night="£86" aria-pressed="false">Maida Vale <span class="num">1</span></button></li>
+    <li><button type="button" class="chip" data-area="marylebone" data-name="Marylebone" data-zone="Zone 1" data-count="0" data-night="" aria-pressed="false">Marylebone <span class="num">0</span></button></li>
+    <li><button type="button" class="chip" data-area="primrose-hill" data-name="Primrose Hill" data-zone="Zone 2" data-count="2" data-night="£88" aria-pressed="false">Primrose Hill <span class="num">2</span></button></li>
+    <li><button type="button" class="chip" data-area="south-hampstead" data-name="South Hampstead" data-zone="Zone 2" data-count="1" data-night="£89" aria-pressed="false">South Hampstead <span class="num">1</span></button></li>
+    <li><button type="button" class="chip" data-area="clapham" data-name="Clapham" data-zone="Zone 2" data-count="11" data-night="£84" aria-pressed="false">Clapham <span class="num">11</span></button></li>
+    <li><button type="button" class="chip" data-area="balham" data-name="Balham" data-zone="Zone 3" data-count="1" data-night="£93" aria-pressed="false">Balham <span class="num">1</span></button></li>
+    <li><button type="button" class="chip" data-area="queens-park-kensal-rise" data-name="Queen's Park &amp; Kensal Rise" data-zone="Zone 2" data-count="4" data-night="£88" aria-pressed="false">Queen's Park &amp; Kensal Rise <span class="num">4</span></button></li>
+    <li><button type="button" class="chip" data-area="hendon" data-name="Hendon" data-zone="Zone 3" data-count="2" data-night="£68" aria-pressed="false">Hendon <span class="num">2</span></button></li>
+    <li><button type="button" class="chip" data-area="shoreditch" data-name="Shoreditch" data-zone="Zone 1" data-count="1" data-night="£184" aria-pressed="false">Shoreditch <span class="num">1</span></button></li></ul>
+        <p class="chips__detail" id="area-detail" aria-live="polite">Each neighbourhood has its own page with live availability.</p>
+        <p class="w__links"><a class="link" id="area-go" href="https://aerostays.co.uk/properties">See the apartments</a> <a class="link" id="area-guide" href="https://aerostays.co.uk/locations">Read the local guides</a> <button class="next" type="button" data-next="w-yours">Next: the window</button></p>
+      </div>
+    </section>
+
+    <!-- 4 The window (peak). One line, gone before the glass. -->
+    <section class="w w--low" id="w-yours" data-sc-copy data-sc-window="0.38 0.446 0.1 0.12" aria-labelledby="h-yours">
+      <div class="w__in">
+        <h2 id="h-yours" class="big">That one's <em>yours</em>.</h2>
+        <p class="w__links"><button class="next" type="button" data-next="w-hosts">Next: go inside</button></p>
+      </div>
+    </section>
+
+    <!-- 5 Inside: hosts -->
+    <section class="w w--trail w--paper" id="w-hosts" data-sc-copy data-sc-window="0.5 0.598 0.2 0.18" aria-labelledby="h-hosts">
+      <div class="w__in sheet sheet--letter">
+        <img class="hosts" src="assets/hosts.webp" alt="Beau and Ebti, the founders of Aero Stays" width="720" height="900" loading="lazy">
+        <div>
+          <p class="eyebrow">Meet your hosts</p>
+          <h2 id="h-hosts">Hi, we're Beau &amp; Ebti, <em>your hosts</em>.</h2>
+          <p>London moves fast. Our job is to give you one place in it that doesn't. Every one of our <span class="num" data-k="count">42</span> apartments is set up by Ebti herself, down to the fold of the towels, and inspected by Beau every month.</p>
+          <p>Walk in, leave your worries at the door, and breathe. Everything's sorted.</p>
+          <p class="signed">Beau &amp; Ebti <small>Airbnb Superhosts</small></p>
+          <p class="w__links"><a class="link" href="https://aerostays.co.uk/about" data-open="housebook" data-goto="hb-letter">Read the full letter</a> <button class="next" type="button" data-next="w-how">Next: how it works</button></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Inside: how it works -->
+    <section class="w w--lead w--paper" id="w-how" data-sc-copy data-sc-window="0.59 0.688 0.18 0.18" aria-labelledby="h-how">
+      <div class="w__in sheet">
+        <h2 id="h-how">Booked in minutes, <em>settled</em> in hours.</h2>
+        <ol class="steps">
+          <li><b>Search.</b> Live availability with real prices: nightly to monthly, no enquiry forms.</li>
+          <li><b>Book direct.</b> Secure card checkout at the guaranteed best rate.</li>
+          <li><b>Check in.</b> Keys, wifi code and neighbourhood guide, ready before you land.</li>
+          <li><b>One thread, one number.</b> One WhatsApp thread for your whole stay, 9 am to 6 pm, and a guest support line answered 24/7.</li>
+        </ol>
+        <p class="w__links"><button class="next" type="button" data-next="w-rates">Next: the three rates</button></p>
+      </div>
+    </section>
+
+    <!-- 6 The sofa: rates -->
+    <section class="w w--trail w--paper" id="w-rates" data-sc-copy data-sc-window="0.68 0.778 0.18 0.18" aria-labelledby="h-rates">
+      <div class="w__in sheet">
+        <h2 id="h-rates">One apartment, <em>three rates</em>.</h2>
+        <p>Switch between them with the tabs in any search.</p>
+        <ul class="rates" data-block="rates">
+    <li><a href="https://aerostays.co.uk/properties"><span class="rate__mode">Nightly</span><span class="rate__price">from <b class="num">£84</b>/night</span><span class="rate__note">Flexible city stays</span></a></li>
+    <li><a href="https://aerostays.co.uk/properties?mode=weekly"><span class="rate__mode">Weekly</span><span class="rate__price">from <b class="num">£559</b>/wk</span><span class="rate__note">7+ nights, save up to 5%</span></a></li>
+    <li><a href="https://aerostays.co.uk/properties?mode=monthly"><span class="rate__mode">Monthly</span><span class="rate__price">from <b class="num">£2,268</b>/mo</span><span class="rate__note">30+ nights, save up to 10%</span></a></li></ul>
+        <p class="fine">Live from-rates in <span data-k="busiest">Clapham</span>, as of <span data-k="asof">8 December 2026</span>. Every apartment shows all three.</p>
+        <p class="w__links"><button class="next" type="button" data-next="w-reviews">Next: what guests say</button></p>
+      </div>
+    </section>
+
+    <!-- 6 The sofa: reviews -->
+    <section class="w w--lead w--paper" id="w-reviews" data-sc-copy data-sc-window="0.77 0.868 0.18 0.18" aria-labelledby="h-reviews">
+      <div class="w__in sheet">
+        <h2 id="h-reviews">Rated <span class="num" data-k="avg">4.5</span> by <span class="num" data-k="rcount">629</span> <em>guests</em>.</h2>
+        <p>The average across all booking channels, plus reviews we publish in full.</p>
+        <div data-block="quote1">
+    <blockquote class="quote"><p>It was overall a great experience. They accommodated me with a portable ac unit and fan which was greatly appreciated. Looking forward to another visit.</p>
+      <footer>Verified stay · Airbnb · CLAPHAM NORTH HIDEAWAY · Clapham · 22 Aug · <span class="num">5.0</span>/5</footer></blockquote></div>
+        <p class="w__links"><a class="link" href="https://aerostays.co.uk/reviews">Read all <span class="num" data-k="published">229</span> published reviews</a> <button class="next" type="button" data-next="w-finale">Next: book</button></p>
+      </div>
+    </section>
+
+    <!-- 6 The sofa: the welcome card. Holds. -->
+    <section class="w w--card w--paper" id="w-finale" data-sc-copy data-sc-window="0.86 1 0.3 0" aria-labelledby="h-finale">
+      <div class="w__in sheet sheet--card">
+        <h2 id="h-finale" class="big">London's <em>ready</em> when you are.</h2>
+        <p>Keys, wifi code and neighbourhood guide, ready before you land. <span class="signed signed--inline">Beau &amp; Ebti</span></p>
+        <p class="card__cta"><a class="btn btn--gold" href="https://aerostays.co.uk/properties" data-open="search">Check availability</a>
+          <span>or call <a href="tel:+447441474162" class="num">07441 474162</a>, answered 24/7</span></p>
+        <p class="card__foot"><a href="https://aerostays.co.uk/owners">Own a London property?</a> <a href="https://aerostays.co.uk/faq" data-open="housebook">Everything else is in the house book</a> <a href="https://aerostays.co.uk/legal?doc=terms">Terms</a> <a href="https://aerostays.co.uk/legal?doc=privacy">Privacy</a> <a href="https://aerostays.co.uk/legal?doc=cancellation">Cancellation policy</a></p>
+      </div>
+    </section>
+  </div>
+
+  <div data-sc-spacer aria-hidden="true"></div>
+</main>
+
+<div class="bloom" aria-hidden="true"></div>
+<div class="sc-grain" aria-hidden="true"></div>
+<div class="portal" aria-hidden="true"><img alt=""><i></i></div>
+
+<!-- ============================ DIALOGS ============================ -->
+<dialog class="dlg dlg--search" id="search" aria-labelledby="dlg-search-h">
+  <form method="dialog" class="dlg__x"><button aria-label="Close">Close</button></form>
+  <h2 id="dlg-search-h">Check <em>availability</em></h2>
+  <form class="search search--full" action="https://aerostays.co.uk/properties" method="get" data-search>
+    <fieldset class="search__modes"><legend class="vh">Stay length</legend>
+      <label><input type="radio" name="mode" value="nightly" checked><span>Nightly</span></label>
+      <label><input type="radio" name="mode" value="weekly"><span>Weekly</span></label>
+      <label><input type="radio" name="mode" value="monthly"><span>Monthly</span></label>
+    </fieldset>
+    <p class="fine">Stay 7+ nights, save up to 5% · 30+ nights, save up to 10%</p>
+    <label class="f f--area"><span>Location</span><select name="area" data-block="areaOptions"><option value="">All of London</option><option value="chelsea">Chelsea</option><option value="south-kensington">South Kensington</option><option value="kensington">Kensington</option><option value="notting-hill">Notting Hill</option><option value="paddington">Paddington</option><option value="st-johns-wood">St John's Wood</option><option value="maida-vale">Maida Vale</option><option value="marylebone">Marylebone</option><option value="primrose-hill">Primrose Hill</option><option value="south-hampstead">South Hampstead</option><option value="clapham">Clapham</option><option value="balham">Balham</option><option value="queens-park-kensal-rise">Queen's Park &amp; Kensal Rise</option><option value="hendon">Hendon</option><option value="shoreditch">Shoreditch</option></select></label>
+    <label class="f f--date"><span>Check-in</span><input type="date" name="in"></label>
+    <label class="f f--date"><span>Check-out</span><input type="date" name="out"></label>
+    <label class="f f--n"><span>Adults</span><select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    <label class="f f--n"><span>Children</span><select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <button class="btn btn--gold search__go" type="submit">Check availability <small>from <span class="num" data-k="from">£68</span> / night</small></button>
+    <p class="fine">Prices may vary by date based on demand. Enter your dates for your exact total. Free cancellation up to 14 days before check-in, on every stay. Book direct: best-rate guarantee.</p>
+  </form>
+</dialog>
+
+<dialog class="dlg dlg--contact" id="contact" aria-labelledby="dlg-contact-h">
+  <form method="dialog" class="dlg__x"><button aria-label="Close">Close</button></form>
+  <h2 id="dlg-contact-h">Talk to <em>us</em></h2>
+  <ul class="contact">
+    <li><a href="tel:+442039512872"><b>Book now</b><span class="num">+44 20 3951 2872</span><small>9 am to 6 pm daily</small></a></li>
+    <li><a href="tel:+447441474162"><b>Guest support</b><span class="num">07441 474162</span><small>Answered 24/7</small></a></li>
+    <li><a href="https://wa.me/447537145801"><b>WhatsApp us</b><span class="num">07537 145801</span><small>9 am to 6 pm</small></a></li>
+    <li><a href="https://aerostays.co.uk/contact"><b>Email and contact form</b><span>aerostays.co.uk/contact</span></a></li>
+  </ul>
+</dialog>
+
+<dialog class="dlg dlg--map" id="map" aria-labelledby="dlg-map-h">
+  <form method="dialog" class="dlg__x"><button aria-label="Close">Close</button></form>
+  <h2 id="dlg-map-h">Where <em>to</em>?</h2>
+  <ol class="map__panes map__panes--sheet">
+    <li><a class="pane" href="#w-hero"><picture><source media="(max-width: 900px)" srcset="assets/g1-p.webp"><img src="assets/g1.webp" alt="" loading="lazy"></picture><span>The square <i>Home</i></span></a></li>
+    <li><a class="pane" href="#w-flats"><picture><source media="(max-width: 900px)" srcset="assets/g2-p.webp"><img src="assets/g2.webp" alt="" loading="lazy"></picture><span>The street <i>Apartments</i></span></a></li>
+    <li><a class="pane" href="#w-why"><picture><source media="(max-width: 900px)" srcset="assets/g3-p.webp"><img src="assets/g3.webp" alt="" loading="lazy"></picture><span>The terrace <i>Why direct</i></span></a></li>
+    <li><a class="pane" href="#w-yours"><picture><source media="(max-width: 900px)" srcset="assets/g4-p.webp"><img src="assets/g4.webp" alt="" loading="lazy"></picture><span>The window <i>Yours</i></span></a></li>
+    <li><a class="pane" href="#w-hosts"><picture><source media="(max-width: 900px)" srcset="assets/g5-p.webp"><img src="assets/g5.webp" alt="" loading="lazy"></picture><span>Inside <i>Your hosts</i></span></a></li>
+    <li><a class="pane" href="#w-finale"><picture><source media="(max-width: 900px)" srcset="assets/g6-p.webp"><img src="assets/g6.webp" alt="" loading="lazy"></picture><span>The table <i>Book</i></span></a></li>
+  </ol>
+  <ul class="menu">
+    <li><a href="https://aerostays.co.uk/properties">Our Stays</a></li>
+    <li><a href="https://aerostays.co.uk/locations">Local Guides</a></li>
+    <li><a href="https://aerostays.co.uk/owners">Owners</a></li>
+    <li><a href="https://aerostays.co.uk/faq" data-open="housebook">The house book: FAQ, policies, everything else</a></li>
+    <li><a href="tel:+442039512872" data-open="contact">Talk to us</a></li>
+  </ul>
+</dialog>
+
+<dialog class="dlg dlg--book" id="housebook" aria-labelledby="dlg-book-h">
+  <form method="dialog" class="dlg__x"><button aria-label="Close">Close</button></form>
+  <h2 id="dlg-book-h">The house <em>book</em></h2>
+  <p class="fine">Prices and counts as of <span data-k="asof">8 December 2026</span>.</p>
+  <nav class="book__index" aria-label="In the house book">
+    <a href="#hb-faq">Questions</a> <a href="#hb-areas">Neighbourhoods</a> <a href="#hb-reviews">Reviews</a> <a href="#hb-letter">From your hosts</a> <a href="#hb-owners">Owners</a> <a href="#hb-company">Company and legal</a>
+  </nav>
+
+  <section id="hb-faq"><h3>Asked, <em>answered</em>.</h3>
+    <details><summary>What's the difference between nightly, weekly and monthly rates?</summary><p>One apartment, three rates. Stays of 7 nights or more get that apartment's weekly rate and stays of 30 nights or more its monthly rate. Weekly stays save up to 5% and monthly stays save up to 10%, depending on the apartment. The exact saving shows as its own line on each apartment's page. Switch between them with the tabs in any search.</p></details>
+    <details><summary>Why does each night of my stay have a different price?</summary><p>Because demand isn't the same every night. Friday and Saturday nights are usually 20 to 25% dearer than midweek, and dates around events, holidays and the summer cost more still, while quiet weeknights cost less, the same way a hotel prices its rooms. Your total is simply the sum of your nights, and you can hover over any date in the calendar to see that night's rate, so you can shift a day either way if it helps.</p><p>Rates also settle over time as demand becomes clearer, and they go down as well as up. The price you see is today's price for your dates, and it's fixed the moment you book: once you've reserved it never changes, and there's nothing more to pay on arrival.</p></details>
+    <details><summary>Is booking direct really cheaper?</summary><p>Yes, it's guaranteed. Find the same apartment and dates cheaper elsewhere and we'll match the price, then take a further 5% off. No middleman fees, ever.</p></details>
+    <details><summary>What's the cancellation policy?</summary><p>One simple rule for every stay: cancel free of charge until 14 days before your 3:00 pm check-in and the full amount is refunded to the original card. Inside 14 days, 50% of the total is refunded. The cancellation policy has every detail.</p></details>
+    <p><a class="link" href="https://aerostays.co.uk/faq">All questions and policies</a></p>
+  </section>
+
+  <section id="hb-areas"><h3>London, <em>covered</em>.</h3>
+    <div class="tablewrap"><table class="areas"><thead><tr><th scope="col">Neighbourhood</th><th scope="col">Apartments</th><th scope="col">Nightly from</th><th scope="col">Weekly from</th><th scope="col">Monthly from</th></tr></thead>
+      <tbody data-block="areaTable">
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/chelsea">Chelsea</a><small>Zone 1 · Sloane Square · South Kensington</small></th>
+      <td class="num">6 apartments</td>
+      <td class="num">£116/night</td><td class="num">£771/wk</td><td class="num">£3,132/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/south-kensington">South Kensington</a><small>Zone 1 · South Kensington · Gloucester Road</small></th>
+      <td class="num">1 apartment</td>
+      <td class="num">£155/night</td><td class="num">£1,031/wk</td><td class="num">£4,185/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/kensington">Kensington</a><small>Zone 1–2 · Kensington (Olympia) · High Street Kensington</small></th>
+      <td class="num">1 apartment</td>
+      <td class="num">£137/night</td><td class="num">£911/wk</td><td class="num">£3,699/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/notting-hill">Notting Hill</a><small>Zone 1–2 · Notting Hill Gate · Westbourne Park · Royal Oak</small></th>
+      <td class="num">5 apartments</td>
+      <td class="num">£78/night</td><td class="num">£519/wk</td><td class="num">£2,106/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/paddington">Paddington</a><small>Zone 1 · Paddington · Lancaster Gate</small></th>
+      <td class="num">2 apartments</td>
+      <td class="num">£86/night</td><td class="num">£572/wk</td><td class="num">£2,322/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/st-johns-wood">St John's Wood</a><small>Zone 2 · St John's Wood · Maida Vale</small></th>
+      <td class="num">4 apartments</td>
+      <td class="num">£79/night</td><td class="num">£525/wk</td><td class="num">£2,133/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/maida-vale">Maida Vale</a><small>Zone 2 · Maida Vale · Warwick Avenue</small></th>
+      <td class="num">1 apartment</td>
+      <td class="num">£86/night</td><td class="num">£572/wk</td><td class="num">£2,322/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/marylebone">Marylebone</a><small>Zone 1 · Marylebone · Baker Street · Edgware Road</small></th>
+      <td class="num">0 apartments</td>
+      <td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/primrose-hill">Primrose Hill</a><small>Zone 2 · Chalk Farm · Camden Town</small></th>
+      <td class="num">2 apartments</td>
+      <td class="num">£88/night</td><td class="num">£585/wk</td><td class="num">£2,376/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/south-hampstead">South Hampstead</a><small>Zone 2 · South Hampstead · Swiss Cottage</small></th>
+      <td class="num">1 apartment</td>
+      <td class="num">£89/night</td><td class="num">£592/wk</td><td class="num">£2,403/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/clapham">Clapham</a><small>Zone 2 · Clapham Common · Clapham North</small></th>
+      <td class="num">11 apartments</td>
+      <td class="num">£84/night</td><td class="num">£559/wk</td><td class="num">£2,268/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/balham">Balham</a><small>Zone 3 · Balham (Northern line &amp; National Rail)</small></th>
+      <td class="num">1 apartment</td>
+      <td class="num">£93/night</td><td class="num">£618/wk</td><td class="num">£2,511/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/queens-park-kensal-rise">Queen's Park &amp; Kensal Rise</a><small>Zone 2 · Queen's Park · Kensal Rise</small></th>
+      <td class="num">4 apartments</td>
+      <td class="num">£88/night</td><td class="num">£585/wk</td><td class="num">£2,376/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/hendon">Hendon</a><small>Zone 3 · Hendon Central · Brent Cross</small></th>
+      <td class="num">2 apartments</td>
+      <td class="num">£68/night</td><td class="num">£452/wk</td><td class="num">£1,836/mo</td></tr>
+    <tr><th scope="row"><a href="https://aerostays.co.uk/locations/shoreditch">Shoreditch</a><small>Zone 1 · Old Street · Shoreditch High Street</small></th>
+      <td class="num">1 apartment</td>
+      <td class="num">£184/night</td><td class="num">£1,224/wk</td><td class="num">£4,968/mo</td></tr></tbody></table></div>
+  </section>
+
+  <section id="hb-reviews"><h3>Rated <span class="num" data-k="avg">4.5</span> by <span class="num" data-k="rcount">629</span> guests.</h3>
+    <div data-block="quotes">
+    <blockquote class="quote"><p>It was overall a great experience. They accommodated me with a portable ac unit and fan which was greatly appreciated. Looking forward to another visit.</p>
+      <footer>Verified stay · Airbnb · CLAPHAM NORTH HIDEAWAY · Clapham · 22 Aug · <span class="num">5.0</span>/5</footer></blockquote>
+    <blockquote class="quote"><p>Excellent accommodation and good communication</p>
+      <footer>Verified stay · Airbnb · ST STEPHENS GARDENS · Notting Hill · 22 Aug · <span class="num">5.0</span>/5</footer></blockquote>
+    <blockquote class="quote"><p>Great flat in a superb location, will be coming back to this one when next in London!</p>
+      <footer>Verified stay · Airbnb · CLAPHAM COMMON DELIGHT · Clapham · 21 Aug · <span class="num">5.0</span>/5</footer></blockquote></div>
+    <p><a class="link" href="https://aerostays.co.uk/reviews">Read all <span class="num" data-k="published">229</span> published reviews</a></p>
+  </section>
+
+  <section id="hb-letter"><h3>Hi, we're Beau &amp; Ebti, <em>your hosts</em>.</h3>
+    <p>London moves fast. Our job is to give you one place in it that doesn't. Every one of our <span class="num" data-k="count">42</span> apartments is set up by Ebti herself, down to the fold of the towels, inspected by Beau every month, and looked after the way we've hosted since our very first guests slept in our spare room and left thank-you letters on the fridge. From Abbey Road to Notting Hill to Clapham, you'll be minutes from the London you came for. And when you get back, the flat does the rest.</p>
+    <p>Walk in, leave your worries at the door, and breathe. Everything's sorted. And when you're packing to leave, we hope the only thought in your head is: when can we come back?</p>
+    <p class="signed">Beau &amp; Ebti <small>Airbnb Superhosts</small></p>
+    <p><a class="link" href="https://aerostays.co.uk/about">About Aero Stays</a></p>
+  </section>
+
+  <section id="hb-owners"><h3>Own a London <em>property</em>?</h3>
+    <p>Fully managed letting with hotel-grade care.</p>
+    <ul><li>Dynamic nightly and mid-term pricing across both markets</li><li>Monthly statements, one point of contact, no tenant churn</li></ul>
+    <p><a class="link" href="https://aerostays.co.uk/owners#enquiry">Talk to the team</a> <a class="link" href="https://aerostays.co.uk/owners">Full management</a></p>
+  </section>
+
+  <section id="hb-company"><h3>Company and <em>legal</em></h3>
+    <div class="cols">
+      <ul><li><b>Apartments</b></li><li><a href="https://aerostays.co.uk/properties">All apartments</a></li><li><a href="https://aerostays.co.uk/stays/short-lets">Nightly stays and short lets</a></li><li><a href="https://aerostays.co.uk/properties?mode=weekly">Weekly stays</a></li><li><a href="https://aerostays.co.uk/stays/monthly">Monthly stays</a></li><li><a href="https://aerostays.co.uk/stays/long-stay">Extended stays</a></li></ul>
+      <ul><li><b>Company</b></li><li><a href="https://aerostays.co.uk/about">About Aero Stays</a></li><li><a href="https://aerostays.co.uk/reviews">Reviews</a></li><li><a href="https://aerostays.co.uk/corporate">Corporate and relocation</a></li><li><a href="https://aerostays.co.uk/contact">Contact</a></li><li><a href="https://aerostays.co.uk/faq">FAQ and policies</a></li></ul>
+      <ul><li><b>Legal</b></li><li><a href="https://aerostays.co.uk/legal?doc=terms">Terms</a></li><li><a href="https://aerostays.co.uk/legal?doc=privacy">Privacy</a></li><li><a href="https://aerostays.co.uk/legal?doc=cancellation">Cancellation policy</a></li><li><a href="https://aerostays.co.uk/#newsletter">Offers and new openings by email</a></li></ul>
+    </div>
+    <p class="fine">Book now: <a href="tel:+442039512872">+44 20 3951 2872</a>, 9 am to 6 pm daily. Guest support: <a href="tel:+447441474162">07441 474162</a>, 24/7. <a href="https://wa.me/447537145801">WhatsApp us</a>, 9 am to 6 pm. <a href="mailto:bookings@aerostays.co.uk">bookings@aerostays.co.uk</a></p>
+    <p class="fine">© 2026 Aero Stays Ltd · Est. 2022 · London · Registered in England &amp; Wales · Company no. 14053523 · VAT no. 517977935 · Stripe-secured checkout</p>
+  </section>
+</dialog>
+
+<script src="scrollcraft.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

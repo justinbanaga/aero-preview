@@ -1,0 +1,258 @@
+{
+ "fetchedAt": "2026-12-08T04:38:37.967Z",
+ "asof": "8 December 2026",
+ "count": 42,
+ "areaCount": 15,
+ "from": "£68",
+ "avg": "4.5",
+ "rcount": 629,
+ "published": 229,
+ "areas": [
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "zone": "Zone 1",
+   "tube": "Sloane Square · South Kensington",
+   "count": 6,
+   "night": "£116",
+   "week": "£771",
+   "month": "£3,132",
+   "nightMinor": 11600
+  },
+  {
+   "id": "south-kensington",
+   "name": "South Kensington",
+   "zone": "Zone 1",
+   "tube": "South Kensington · Gloucester Road",
+   "count": 1,
+   "night": "£155",
+   "week": "£1,031",
+   "month": "£4,185",
+   "nightMinor": 15500
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "zone": "Zone 1–2",
+   "tube": "Kensington (Olympia) · High Street Kensington",
+   "count": 1,
+   "night": "£137",
+   "week": "£911",
+   "month": "£3,699",
+   "nightMinor": 13700
+  },
+  {
+   "id": "notting-hill",
+   "name": "Notting Hill",
+   "zone": "Zone 1–2",
+   "tube": "Notting Hill Gate · Westbourne Park · Royal Oak",
+   "count": 5,
+   "night": "£78",
+   "week": "£519",
+   "month": "£2,106",
+   "nightMinor": 7800
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington",
+   "zone": "Zone 1",
+   "tube": "Paddington · Lancaster Gate",
+   "count": 2,
+   "night": "£86",
+   "week": "£572",
+   "month": "£2,322",
+   "nightMinor": 8600
+  },
+  {
+   "id": "st-johns-wood",
+   "name": "St John's Wood",
+   "zone": "Zone 2",
+   "tube": "St John's Wood · Maida Vale",
+   "count": 4,
+   "night": "£79",
+   "week": "£525",
+   "month": "£2,133",
+   "nightMinor": 7900
+  },
+  {
+   "id": "maida-vale",
+   "name": "Maida Vale",
+   "zone": "Zone 2",
+   "tube": "Maida Vale · Warwick Avenue",
+   "count": 1,
+   "night": "£86",
+   "week": "£572",
+   "month": "£2,322",
+   "nightMinor": 8600
+  },
+  {
+   "id": "marylebone",
+   "name": "Marylebone",
+   "zone": "Zone 1",
+   "tube": "Marylebone · Baker Street · Edgware Road",
+   "count": 0,
+   "night": null,
+   "week": null,
+   "month": null,
+   "nightMinor": null
+  },
+  {
+   "id": "primrose-hill",
+   "name": "Primrose Hill",
+   "zone": "Zone 2",
+   "tube": "Chalk Farm · Camden Town",
+   "count": 2,
+   "night": "£88",
+   "week": "£585",
+   "month": "£2,376",
+   "nightMinor": 8800
+  },
+  {
+   "id": "south-hampstead",
+   "name": "South Hampstead",
+   "zone": "Zone 2",
+   "tube": "South Hampstead · Swiss Cottage",
+   "count": 1,
+   "night": "£89",
+   "week": "£592",
+   "month": "£2,403",
+   "nightMinor": 8900
+  },
+  {
+   "id": "clapham",
+   "name": "Clapham",
+   "zone": "Zone 2",
+   "tube": "Clapham Common · Clapham North",
+   "count": 11,
+   "night": "£84",
+   "week": "£559",
+   "month": "£2,268",
+   "nightMinor": 8400
+  },
+  {
+   "id": "balham",
+   "name": "Balham",
+   "zone": "Zone 3",
+   "tube": "Balham (Northern line & National Rail)",
+   "count": 1,
+   "night": "£93",
+   "week": "£618",
+   "month": "£2,511",
+   "nightMinor": 9300
+  },
+  {
+   "id": "queens-park-kensal-rise",
+   "name": "Queen's Park & Kensal Rise",
+   "zone": "Zone 2",
+   "tube": "Queen's Park · Kensal Rise",
+   "count": 4,
+   "night": "£88",
+   "week": "£585",
+   "month": "£2,376",
+   "nightMinor": 8800
+  },
+  {
+   "id": "hendon",
+   "name": "Hendon",
+   "zone": "Zone 3",
+   "tube": "Hendon Central · Brent Cross",
+   "count": 2,
+   "night": "£68",
+   "week": "£452",
+   "month": "£1,836",
+   "nightMinor": 6800
+  },
+  {
+   "id": "shoreditch",
+   "name": "Shoreditch",
+   "zone": "Zone 1",
+   "tube": "Old Street · Shoreditch High Street",
+   "count": 1,
+   "night": "£184",
+   "week": "£1,224",
+   "month": "£4,968",
+   "nightMinor": 18400
+  }
+ ],
+ "busiest": {
+  "id": "clapham",
+  "name": "Clapham",
+  "zone": "Zone 2",
+  "tube": "Clapham Common · Clapham North",
+  "count": 11,
+  "night": "£84",
+  "week": "£559",
+  "month": "£2,268",
+  "nightMinor": 8400
+ },
+ "cards": [
+  {
+   "slug": "clapham-common-views-home-cinema-2-min-to-tube",
+   "title": "Clapham Common views, home cinema, 2 min to Tube",
+   "area": "Clapham",
+   "beds": 2,
+   "baths": 2,
+   "sleeps": 4,
+   "photo": "https://assets.guesty.com/f/A1SU01M7VQJ0MQNQBQRSHZ6P34CNSD/v1",
+   "alt": "Clapham Common views, home cinema, 2 min to Tube, Clapham",
+   "night": "£136",
+   "month": "£4,080",
+   "cleaning": "£115",
+   "rating": "5.0",
+   "reviews": 2
+  },
+  {
+   "slug": "primrose-hill-1br-flat-private-patio",
+   "title": "Primrose Hill 1BR Flat with Private Patio",
+   "area": "Primrose Hill",
+   "beds": 1,
+   "baths": 1,
+   "sleeps": 2,
+   "photo": "https://assets.guesty.com/image/upload/v1786583819/production/695f96ffe9ffb84d6e80b1cc/ti9ptlz8i4tjwxo6tvq7.jpg",
+   "alt": "Primrose Hill 1BR Flat with Private Patio, Primrose Hill",
+   "night": "£88",
+   "month": "£2,376",
+   "cleaning": "£90",
+   "rating": "5.0",
+   "reviews": 3
+  },
+  {
+   "slug": "luxury-5-bedroom-4-bathroom-garden-cinema-gym",
+   "title": "HENDON HARMONY",
+   "area": "Hendon",
+   "beds": 5,
+   "baths": 4,
+   "sleeps": 10,
+   "photo": "https://zksxkwuhejlhdajnizpu.supabase.co/storage/v1/object/public/listing-covers/covers/luxury-5-bedroom-4-bathroom-garden-cinema-gym-fac9f62d.jpg",
+   "alt": "HENDON HARMONY, Hendon",
+   "night": "£306",
+   "month": "£8,262",
+   "cleaning": "£417",
+   "rating": "4.9",
+   "reviews": 8
+  }
+ ],
+ "quotes": [
+  {
+   "body": "It was overall a great experience. They accommodated me with a portable ac unit and fan which was greatly appreciated. Looking forward to another visit.",
+   "listing": "CLAPHAM NORTH HIDEAWAY",
+   "area": "Clapham",
+   "date": "22 Aug",
+   "rating": "5.0"
+  },
+  {
+   "body": "Excellent accommodation and good communication",
+   "listing": "ST STEPHENS GARDENS",
+   "area": "Notting Hill",
+   "date": "22 Aug",
+   "rating": "5.0"
+  },
+  {
+   "body": "Great flat in a superb location, will be coming back to this one when next in London!",
+   "listing": "CLAPHAM COMMON DELIGHT",
+   "area": "Clapham",
+   "date": "21 Aug",
+   "rating": "5.0"
+  }
+ ]
+}
