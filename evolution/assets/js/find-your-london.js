@@ -1,0 +1,197 @@
+/**
+ * "Find your London": the behaviour behind the home page's neighbourhood
+ * explorer. Plain DOM, no framework, no imports, so the Next page and a static
+ * copy of the page run exactly the same code.
+ *
+ * The explorer is a server-rendered GET form whose radio group IS the choice:
+ * with JavaScript off, CSS alone swaps the panels and the form still submits
+ * `area=<id>` to /properties. This file adds what CSS cannot:
+ *
+ *   - `data-active` on the root, for browsers without `:has()`;
+ *   - the day's three states (morning, evening, weekend) as the visitor
+ *     scrolls through the chosen neighbourhood, published as `data-time` and
+ *     computed from scroll position, never from event order;
+ *   - the chosen neighbourhood carried into every home availability search;
+ *   - a restart at the top of the day when the choice changes mid-scroll.
+ *
+ * Markup contract (components/home/FindYourLondon.tsx):
+ *   root            [data-fyl-root]
+ *   radios          input[data-fyl-radio]  name="area"
+ *   panels          [data-fyl-panel="<id>"]   (several kinds per id)
+ *   day chapters    [data-fyl-chapter="morning|evening|weekend"]
+ *   the day column  [data-fyl-day]
+ *   searches        form[data-home-search] select[name="area"]
+ */
+
+/**
+ * @param {HTMLElement} root
+ * @param {{ onSelect?: (areaId: string) => void, onRelayout?: () => void }} [opts]
+ * @returns {() => void} cleanup
+ */
+export function initFindYourLondon(root, opts = {}) {
+  /** @type {HTMLInputElement[]} */
+  const radios = Array.from(root.querySelectorAll('input[data-fyl-radio]'))
+  if (!radios.length) return () => {}
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const day = root.querySelector('[data-fyl-day]')
+  let active = (radios.find((r) => r.checked) ?? radios[0]).value
+  let time = 'morning'
+  /** @type {Element[]} */
+  let chapters = []
+  let frame = 0
+  let near = true
+  /** @type {IntersectionObserver | null} */
+  let io = null
+
+  // The scene's whole state, readable by CSS and by tests. It is deliberately
+  // NOT published as `data-sc-verify-state`: that attribute tells the Scroll
+  // Craft harness the page is a fixed stage, which switches its dead-scroll
+  // check on for every ordinary section. Here the map is only a companion to
+  // content that scrolls, so the functional checks assert these two instead.
+  const publish = () => {
+    root.setAttribute('data-active', active)
+    root.setAttribute('data-time', time)
+  }
+
+  // The time of day is a pure function of where the page is: the last chapter
+  // of the chosen neighbourhood whose top has passed the middle of the
+  // viewport. Above the day it is morning. (An observer's event ORDER is not a
+  // position: jump the page and it reports whichever chapter it saw last.)
+  const measure = () => {
+    frame = 0
+    const mid = innerHeight * 0.5
+    let next = 'morning'
+    for (const el of chapters) {
+      const r = el.getBoundingClientRect()
+      if (r.height > 0 && r.top <= mid) next = el.getAttribute('data-fyl-chapter') || next
+    }
+    if (next !== time) {
+      time = next
+      publish()
+    }
+  }
+  const onScroll = () => {
+    if (near && !frame) frame = requestAnimationFrame(measure)
+  }
+
+  const watchChapters = () => {
+    chapters = Array.from(
+      root.querySelectorAll(`[data-fyl-panel="${CSS.escape(active)}"] [data-fyl-chapter]`),
+    )
+    measure()
+  }
+
+  // The names (and, on wide screens, the map) stick just under the site
+  // header. The stylesheet carries a fallback height per breakpoint, but the
+  // header's real height depends on whether its navigation has wrapped, which
+  // no media query can know: between the two the page showed through a gap
+  // above the names. With scripting on, the offset is the measured height.
+  /** @type {ResizeObserver | null} */
+  let ro = null
+  const header = document.querySelector('header')
+  if (header && 'ResizeObserver' in window && getComputedStyle(header).position === 'sticky') {
+    const setTop = () => {
+      const h = Math.round(header.getBoundingClientRect().height)
+      if (h > 0) root.style.setProperty('--fyl-top', `${h}px`)
+    }
+    ro = new ResizeObserver(setTop)
+    ro.observe(header)
+    setTop()
+  }
+
+  addEventListener('scroll', onScroll, { passive: true })
+  addEventListener('resize', onScroll, { passive: true })
+  // Nothing to measure while the explorer is far from the screen.
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) near = entry.isIntersecting
+        if (near) onScroll()
+      },
+      { rootMargin: '50% 0px 50% 0px' },
+    )
+    io.observe(root)
+  }
+
+  /** Aim every home search at the chosen neighbourhood. */
+  const aimSearches = () => {
+    document.querySelectorAll('form[data-home-search] select[name="area"]').forEach((sel) => {
+      if (sel instanceof HTMLSelectElement && Array.from(sel.options).some((o) => o.value === active)) {
+        sel.value = active
+      }
+    })
+  }
+
+  /**
+   * @param {string} id
+   * @param {boolean} byVisitor
+   */
+  const select = (id, byVisitor) => {
+    active = id
+    time = 'morning'
+    publish()
+    watchChapters()
+    if (!byVisitor) return
+    aimSearches()
+    // Say the change aloud: the count line for the chosen neighbourhood.
+    const live = root.querySelector('[data-fyl-live]')
+    const line = root.querySelector(`p[data-fyl-panel="${CSS.escape(id)}"]`)
+    if (live && line) live.textContent = `${(line.textContent || '').replace(/\s+/g, ' ').trim()}.`
+    // Bring the chosen chip into view in its strip (phones) without moving the page.
+    const radio = radios.find((r) => r.value === id)
+    const chip = radio ? radio.closest('label') : null
+    const strip = chip ? chip.parentElement : null
+    if (chip && strip && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollTo({
+        left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2,
+        behavior: reduce ? 'auto' : 'smooth',
+      })
+    }
+    // Mid-day when the choice changed: start the new day from its morning.
+    if (day instanceof HTMLElement && day.getBoundingClientRect().top < 0) {
+      day.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+    }
+    // Panels differ in height, so anything measuring the page must re-measure.
+    if (opts.onRelayout) requestAnimationFrame(opts.onRelayout)
+    if (opts.onSelect) opts.onSelect(id)
+  }
+
+  /** @param {Event} e */
+  const onChange = (e) => {
+    const t = e.target
+    if (t instanceof HTMLInputElement && t.hasAttribute('data-fyl-radio') && t.checked) {
+      select(t.value, e.isTrusted)
+    }
+  }
+  root.addEventListener('change', onChange)
+
+  // A neighbourhood picked in a search's own Location field moves the map too.
+  /** @param {Event} e */
+  const onSearchArea = (e) => {
+    const t = e.target
+    if (!(t instanceof HTMLSelectElement) || t.name !== 'area' || !t.closest('form[data-home-search]')) return
+    const radio = radios.find((r) => r.value === t.value)
+    if (!radio || radio.checked) return
+    radio.checked = true
+    select(radio.value, false)
+    aimSearches()
+  }
+  document.addEventListener('change', onSearchArea)
+
+  publish()
+  watchChapters()
+
+  return () => {
+    root.removeEventListener('change', onChange)
+    document.removeEventListener('change', onSearchArea)
+    removeEventListener('scroll', onScroll)
+    removeEventListener('resize', onScroll)
+    if (frame) cancelAnimationFrame(frame)
+    if (io) io.disconnect()
+    if (ro) {
+      ro.disconnect()
+      root.style.removeProperty('--fyl-top')
+    }
+  }
+}
