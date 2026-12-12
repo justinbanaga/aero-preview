@@ -3,6 +3,10 @@
 // ScrollCraftMount.tsx); the modules themselves are identical.
 import { initSearchAssist } from './search-assist.js'
 import { initFindYourLondon } from './find-your-london.js'
+import { initHeroDepth } from './hero-depth.js'
+
+const hero = document.querySelector('[data-hero-depth]')
+if (hero) initHeroDepth(hero)
 
 document.querySelectorAll('form[data-home-search]').forEach((form) => {
   initSearchAssist(form, { guardPill: form.dataset.homeSearch === 'hero' })
