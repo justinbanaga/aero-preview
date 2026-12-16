@@ -58,8 +58,13 @@ export function initFindYourLondon(root, opts = {}) {
   // of the chosen neighbourhood whose top has passed the middle of the
   // viewport. Above the day it is morning. (An observer's event ORDER is not a
   // position: jump the page and it reports whichever chapter it saw last.)
+  // While the day scrolls back to its morning after a new choice, the time
+  // stays morning: the new neighbourhood's own evening may be passing under
+  // the middle of the screen on the way up.
+  let holding = false
   const measure = () => {
     frame = 0
+    if (holding) return
     const mid = innerHeight * 0.5
     let next = 'morning'
     for (const el of chapters) {
@@ -128,9 +133,12 @@ export function initFindYourLondon(root, opts = {}) {
    * @param {boolean} byVisitor
    */
   const select = (id, byVisitor) => {
+    // Mid-day when the choice changed: the new day starts from its morning.
+    const restart = byVisitor && day instanceof HTMLElement && day.getBoundingClientRect().top < 0
     active = id
     time = 'morning'
     publish()
+    holding = restart
     watchChapters()
     if (!byVisitor) return
     aimSearches()
@@ -148,9 +156,16 @@ export function initFindYourLondon(root, opts = {}) {
         behavior: reduce ? 'auto' : 'smooth',
       })
     }
-    // Mid-day when the choice changed: start the new day from its morning.
-    if (day instanceof HTMLElement && day.getBoundingClientRect().top < 0) {
+    if (restart && day instanceof HTMLElement) {
       day.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+      const release = () => {
+        if (!holding) return
+        holding = false
+        removeEventListener('scrollend', release)
+        measure()
+      }
+      addEventListener('scrollend', release)
+      setTimeout(release, reduce ? 150 : 1600)
     }
     // Panels differ in height, so anything measuring the page must re-measure.
     if (opts.onRelayout) requestAnimationFrame(opts.onRelayout)
@@ -165,6 +180,25 @@ export function initFindYourLondon(root, opts = {}) {
     }
   }
   root.addEventListener('change', onChange)
+
+  // A map pin is a <label> for its radio in the names row. Left to the
+  // browser, a click focuses that radio and scrolls the page up to the row
+  // (with reduced motion the jump also defeated the restart above). Check it
+  // here instead, focus it without scrolling, and carry on as a choice.
+  /** @param {MouseEvent} e */
+  const onPinClick = (e) => {
+    const t = e.target
+    const pin = t instanceof Element ? t.closest('label[data-fyl-pin]') : null
+    if (!(pin instanceof HTMLLabelElement) || !root.contains(pin)) return
+    const radio = radios.find((r) => r.id === pin.htmlFor)
+    if (!radio) return
+    e.preventDefault()
+    radio.focus({ preventScroll: true })
+    if (radio.checked) return
+    radio.checked = true
+    select(radio.value, true)
+  }
+  root.addEventListener('click', onPinClick)
 
   // A neighbourhood picked in a search's own Location field moves the map too.
   /** @param {Event} e */
@@ -184,6 +218,7 @@ export function initFindYourLondon(root, opts = {}) {
 
   return () => {
     root.removeEventListener('change', onChange)
+    root.removeEventListener('click', onPinClick)
     document.removeEventListener('change', onSearchArea)
     removeEventListener('scroll', onScroll)
     removeEventListener('resize', onScroll)
