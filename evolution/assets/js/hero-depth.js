@@ -18,9 +18,10 @@
  *
  *   - the wide layout (921px and up). On phones there is no skyline band, and
  *     on the tablet layout the hero shows the lamp down to its base;
- *   - the lamp's cut foot lies below the hero's lower edge. The layer stops a
- *     little below what the hero shows; where it would stop in view, the lamp
- *     would part from its base as soon as it moved;
+ *   - the lamp's cut foot is out of sight: below the hero's lower edge, or
+ *     behind the apartment plate that rises over the hero's foot. The layer
+ *     stops a little below what the hero shows; where it would stop in view,
+ *     the lamp would part from its base as soon as it moved;
  *   - the screen shows the layers at three quarters of their own size or more.
  *     Smaller than that (a narrow window on an ordinary-density screen) the
  *     browser shrinks a layer differently from the way the photograph was
@@ -34,6 +35,8 @@
  *   plane   [data-hero-plane]    the photograph's own box, with
  *           data-depth-lamp / data-depth-plate naming the two files and
  *           data-photo-width giving the photograph's own width in pixels
+ *   cover   [data-hero-cover]    the plate from the next section that rises
+ *           over the hero's foot (optional)
  * Added by this file:
  *   img[data-hero-plate], img[data-hero-lamp] inside the plane
  *   data-depth="on" on the plane
@@ -57,7 +60,7 @@ export function initHeroDepth(hero) {
   const photoWidth = Number(plane.getAttribute('data-photo-width')) || 0
   /** The least share of their own size at which the layers are shown. */
   const LEAST_SCALE = 0.75
-  /** How far below the hero's edge the lamp's foot must start (it can rise 8px with the pointer). */
+  /** How far out of sight the lamp's foot must start (it can rise 8px with the pointer). */
   const FOOT_MARGIN = 9
 
   const wide = matchMedia('(min-width: 921px)')
@@ -84,6 +87,13 @@ export function initHeroDepth(hero) {
   }
   const measure = () => hero.style.setProperty('--hero-p0', restProgress().toFixed(4))
 
+  /** An element's distance from the top of the document, as laid out (transforms not counted). */
+  const layoutTop = (el) => {
+    let y = 0
+    for (let node = el; node instanceof HTMLElement; node = node.offsetParent) y += node.offsetTop
+    return y
+  }
+
   /** A fraction the page set on the hero (see app/page.tsx). */
   const fraction = (name) => parseFloat(getComputedStyle(hero).getPropertyValue(name)) || 0
 
@@ -93,13 +103,26 @@ export function initHeroDepth(hero) {
     // Device pixels the photograph's box covers, against the photograph's own.
     const shown = plane.getBoundingClientRect().width * (window.devicePixelRatio || 1)
     if (photoWidth && shown < photoWidth * LEAST_SCALE) return false
-    // Where the lamp's layer ends, against the hero's lower edge, with the page
+    // Where the lamp's layer ends, measured from the hero's top with the page
     // at the top (layout boxes, so no movement is counted). The engine holds
     // the plane a little above its place there on a short screen: count that.
-    const foot = plane.offsetTop + (fraction('--hero-lamp-top') + fraction('--hero-lamp-height')) * plane.offsetHeight
     const rate = (parseFloat(plane.getAttribute('data-sc-parallax') || '0') || 0) * 100
     const lift = Math.min(0, rate * (restProgress() - 0.5))
-    return foot + lift - hero.clientHeight >= FOOT_MARGIN
+    const foot = plane.offsetTop + (fraction('--hero-lamp-top') + fraction('--hero-lamp-height')) * plane.offsetHeight + lift
+    // Out of sight below the hero's lower edge?
+    if (foot - hero.clientHeight >= FOOT_MARGIN) return true
+    // Or behind the plate that rises over the hero's foot? From rest the lamp
+    // only ever falls behind the page and that plate only ever rises, so if the
+    // plate covers the foot at rest it covers it all the way.
+    const cover = document.querySelector('[data-hero-cover]')
+    if (!(cover instanceof HTMLElement)) return false
+    const box = cover.getBoundingClientRect()
+    const centre = hero.getBoundingClientRect().left + plane.offsetLeft + (fraction('--hero-lamp-left') + fraction('--hero-lamp-width') / 2) * plane.offsetWidth
+    const reach = 0.02 * plane.offsetWidth + 28 // half the lamp's base, plus its travel with the pointer
+    if (!box.width || centre - reach < box.left || centre + reach > box.right) return false
+    // The plate's own parallax sets it down below its place at rest, by at most this much.
+    const drop = Math.abs(parseFloat(cover.getAttribute('data-sc-parallax') || '0') || 0) * 50
+    return layoutTop(cover) + drop <= layoutTop(hero) + foot - FOOT_MARGIN
   }
 
   const off = () => {
