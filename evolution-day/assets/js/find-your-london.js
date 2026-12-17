@@ -34,6 +34,8 @@ export function initFindYourLondon(root, opts = {}) {
   if (!radios.length) return () => {}
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // The layout where the map stays on screen (FindYourLondon.module.css, above 980px).
+  const wide = matchMedia('(min-width: 981px)')
   const day = root.querySelector('[data-fyl-day]')
   let active = (radios.find((r) => r.checked) ?? radios[0]).value
   let time = 'morning'
@@ -64,6 +66,11 @@ export function initFindYourLondon(root, opts = {}) {
   let holding = false
   const measure = () => {
     frame = 0
+    // The restart is over once the day has arrived where it was sent.
+    if (holding && day instanceof HTMLElement) {
+      const target = parseFloat(getComputedStyle(day).scrollMarginTop) || 0
+      if (Math.abs(day.getBoundingClientRect().top - target) < 2) holding = false
+    }
     if (holding) return
     const mid = innerHeight * 0.5
     let next = 'morning'
@@ -112,6 +119,13 @@ export function initFindYourLondon(root, opts = {}) {
     io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) near = entry.isIntersecting
+        // Ready the map's night drawing while the section is near the screen
+        // (the stylesheet has it drawn, barely visible), so neither the
+        // evening's first frame nor a jump into the evening is spent drawing it.
+        // Only where the map stays on screen through the day (the wide
+        // layout): on phones it has scrolled away before evening, and drawing
+        // the night there would only cost scrolling.
+        root.toggleAttribute('data-night-warm', near && wide.matches)
         if (near) onScroll()
       },
       { rootMargin: '50% 0px 50% 0px' },
@@ -133,11 +147,15 @@ export function initFindYourLondon(root, opts = {}) {
    * @param {boolean} byVisitor
    */
   const select = (id, byVisitor) => {
-    // Mid-day when the choice changed: the new day starts from its morning.
-    const restart = byVisitor && day instanceof HTMLElement && day.getBoundingClientRect().top < 0
     active = id
     time = 'morning'
     publish()
+    // Mid-day when the choice changed: the new day starts from its morning.
+    // (Measured only now: before `publish()` both the old and the new
+    // neighbourhood's panels were displayed for a moment, and reading the
+    // layout then let the browser's scroll anchoring throw the page down by a
+    // whole panel before the restart scrolled it back.)
+    const restart = byVisitor && day instanceof HTMLElement && day.getBoundingClientRect().top < 0
     holding = restart
     watchChapters()
     if (!byVisitor) return
@@ -182,9 +200,12 @@ export function initFindYourLondon(root, opts = {}) {
   root.addEventListener('change', onChange)
 
   // A map pin is a <label> for its radio in the names row. Left to the
-  // browser, a click focuses that radio and scrolls the page up to the row
-  // (with reduced motion the jump also defeated the restart above). Check it
-  // here instead, focus it without scrolling, and carry on as a choice.
+  // browser, a click focuses that radio and scrolls the page up to the row.
+  // Mid-day that jump comes before the restart above, and with reduced
+  // motion it stopped the restart from running at all, leaving the new day
+  // far down the screen. Mid-day only, then, check it here, focus it without
+  // scrolling and carry on as a choice. Otherwise the browser does exactly
+  // what it always did.
   /** @param {MouseEvent} e */
   const onPinClick = (e) => {
     const t = e.target
@@ -192,9 +213,10 @@ export function initFindYourLondon(root, opts = {}) {
     if (!(pin instanceof HTMLLabelElement) || !root.contains(pin)) return
     const radio = radios.find((r) => r.id === pin.htmlFor)
     if (!radio) return
+    // Already chosen, or not mid-day: exactly what the browser always did.
+    if (radio.checked || !(day instanceof HTMLElement) || day.getBoundingClientRect().top >= 0) return
     e.preventDefault()
     radio.focus({ preventScroll: true })
-    if (radio.checked) return
     radio.checked = true
     select(radio.value, true)
   }
@@ -212,6 +234,15 @@ export function initFindYourLondon(root, opts = {}) {
     aimSearches()
   }
   document.addEventListener('change', onSearchArea)
+
+  // The map's night: a copy of the day drawing with every id renamed, laid
+  // over it (components/home/AtlasEngraving.tsx leaves the layer empty). Its
+  // palette and its fade are in the stylesheet.
+  const nightLayer = root.querySelector('[data-fyl-night]')
+  const dayDrawing = root.querySelector('svg.atl-london')
+  if (nightLayer && dayDrawing && !nightLayer.firstElementChild) {
+    nightLayer.innerHTML = dayDrawing.outerHTML.replace(/(id="|href="#|url\(#)atl-/g, '$1atn-')
+  }
 
   publish()
   watchChapters()

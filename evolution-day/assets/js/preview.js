@@ -4,6 +4,8 @@
 import { initSearchAssist } from './search-assist.js'
 import { initFindYourLondon } from './find-your-london.js'
 import { initHeroDepth } from './hero-depth.js'
+import { initPillYield } from './pill-yield.js'
+initPillYield()
 
 const hero = document.querySelector('[data-hero-depth]')
 if (hero) initHeroDepth(hero)
