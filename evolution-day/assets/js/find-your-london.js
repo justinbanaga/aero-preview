@@ -34,8 +34,6 @@ export function initFindYourLondon(root, opts = {}) {
   if (!radios.length) return () => {}
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  // The layout where the map stays on screen (FindYourLondon.module.css, above 980px).
-  const wide = matchMedia('(min-width: 981px)')
   const day = root.querySelector('[data-fyl-day]')
   let active = (radios.find((r) => r.checked) ?? radios[0]).value
   let time = 'morning'
@@ -143,7 +141,6 @@ export function initFindYourLondon(root, opts = {}) {
     active = id
     time = 'morning'
     publish()
-    placeSnap()
     // Mid-day when the choice changed: the new day starts from its morning.
     // (Measured only now: before `publish()` both the old and the new
     // neighbourhood's panels were displayed for a moment, and reading the
@@ -238,68 +235,10 @@ export function initFindYourLondon(root, opts = {}) {
     nightLayer.innerHTML = dayDrawing.outerHTML.replace(/(id="|href="#|url\(#)atl-/g, '$1atn-')
   }
 
-  // ── Phones: the night, where it can be seen ──────────────────────────────
-  // On the phone layout the map sits above the day and has scrolled away
-  // before evening, so its night happened off screen. A still copy of the map
-  // in its night drawing, with the chosen neighbourhood ringed, sits in the
-  // chosen evening instead, after its title, and fades in as it arrives. It is
-  // decoration: inert, hidden from screen readers, its pins renamed so nothing
-  // counts them as the map's.
-  /** @type {HTMLElement | null} */
-  let snap = null
-  /** @type {IntersectionObserver | null} */
-  let snapIo = null
-  const placeSnap = () => {
-    if (!snap) return
-    const title = root.querySelector(`[data-fyl-panel="${CSS.escape(active)}"] [data-fyl-chapter="evening"] h4`)
-    if (title && title.nextElementSibling !== snap) title.after(snap)
-  }
-  const makeSnap = () => {
-    if (snap || wide.matches) return
-    const frame = root.querySelector('[data-fyl-frame]')
-    const night = frame && frame.querySelector('[data-fyl-night]')
-    if (!(frame instanceof HTMLElement) || !night || !night.firstElementChild) return
-    const copy = /** @type {HTMLElement} */ (frame.cloneNode(true))
-    copy.removeAttribute('data-fyl-frame')
-    copy.setAttribute('data-fyl-snap', '')
-    copy.setAttribute('aria-hidden', 'true')
-    copy.inert = true
-    for (const el of Array.from(copy.children)) {
-      if (el.tagName === 'DIV' && !el.hasAttribute('data-fyl-night')) el.remove() // the day drawing
-    }
-    const n = copy.querySelector('[data-fyl-night]')
-    if (n) {
-      n.removeAttribute('data-fyl-night')
-      n.setAttribute('data-fyl-snap-night', '')
-      n.innerHTML = n.innerHTML.replace(/(id="|href="#|url\(#)atn-/g, '$1ats-')
-    }
-    copy.querySelectorAll('label[data-fyl-pin]').forEach((label) => {
-      label.setAttribute('data-fyl-snap-pin', label.getAttribute('data-fyl-pin') || '')
-      label.removeAttribute('data-fyl-pin')
-      label.removeAttribute('for')
-    })
-    snap = copy
-    placeSnap()
-    if ('IntersectionObserver' in window) {
-      snapIo = new IntersectionObserver((entries) => {
-        for (const e of entries) if (e.isIntersecting) e.target.setAttribute('data-shown', '')
-      }, { threshold: 0.25 })
-      snapIo.observe(snap)
-    } else {
-      snap.setAttribute('data-shown', '')
-    }
-  }
-  const onWide = () => (wide.matches ? undefined : makeSnap())
-  wide.addEventListener('change', onWide)
-  makeSnap()
-
   publish()
   watchChapters()
 
   return () => {
-    wide.removeEventListener('change', onWide)
-    if (snapIo) snapIo.disconnect()
-    if (snap) snap.remove()
     root.removeEventListener('change', onChange)
     root.removeEventListener('click', onPinClick)
     document.removeEventListener('change', onSearchArea)
